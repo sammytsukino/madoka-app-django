@@ -1,0 +1,96 @@
+{% extends 'madokaapp/layout.html' %}
+
+{% block content %}
+<div class="mb-6">
+    <span class="text-xs text-gray-400 uppercase font-medium">Statistics</span>
+    <h1 class="text-4xl font-black uppercase tracking-tight">PUELLA MAGI-DB STATISTICS</h1>
+</div>
+
+<ul class="mb-8 bg-white border-2 border-black rounded-none p-6 max-w-lg">
+    {% for stat_label, stat_value in text_stats %}
+    <li class="mb-2 text-black font-semibold">{{ stat_label }}: <span class="font-bold">{{ stat_value|default:"N/A" }}</span></li>
+    {% endfor %}
+</ul>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="bg-white border-2 border-black p-4">
+        <h4 class="mb-2 font-bold text-xs text-gray-400 uppercase">Magical Girls by Weapon</h4>
+        <canvas width="280" height="280" id="weaponChart"></canvas>
+    </div>
+    <div class="bg-white border-2 border-black p-4">
+        <h4 class="mb-2 font-bold text-xs text-gray-400 uppercase">Witches by Barrier Type</h4>
+        <canvas width="280" height="280" id="barrierChart"></canvas>
+    </div>
+    <div class="bg-white border-2 border-black p-4">
+        <h4 class="mb-2 font-bold text-xs text-gray-400 uppercase">Familiars by Type</h4>
+        <canvas width="280" height="280" id="familiarChart"></canvas>
+    </div>
+    <div class="bg-white border-2 border-black p-4">
+        <h4 class="mb-2 font-bold text-xs text-gray-400 uppercase">Witches: Defeated vs Active</h4>
+        <canvas width="280" height="280" id="defeatedChart"></canvas>
+    </div>
+    <div class="bg-white border-2 border-black p-4">
+        <h4 class="mb-2 font-bold text-xs text-gray-400 uppercase">Total by Entity Type</h4>
+        <canvas width="280" height="280" id="entityChart"></canvas>
+    </div>
+</div>
+
+<script>
+    const pink = '#ec4899';
+    const purple = '#9333ea';
+    const emerald = '#10b981';
+
+    if (document.getElementById('weaponChart')) {
+        new Chart(document.getElementById('weaponChart'), {
+            type: 'pie',
+            data: {
+                labels: {{ weapon_labels|safe }},
+                datasets: [{ data: {{ weapon_values|safe }}, backgroundColor: [pink, purple, emerald, '#f472b6', '#a78bfa', '#34d399'] }]
+            },
+            options: { responsive: false }
+        });
+    }
+    if (document.getElementById('barrierChart')) {
+        new Chart(document.getElementById('barrierChart'), {
+            type: 'pie',
+            data: {
+                labels: {{ barrier_labels|safe }},
+                datasets: [{ data: {{ barrier_values|safe }}, backgroundColor: [purple, pink, emerald, '#a78bfa'] }]
+            },
+            options: { responsive: false }
+        });
+    }
+    if (document.getElementById('familiarChart')) {
+        new Chart(document.getElementById('familiarChart'), {
+            type: 'bar',
+            data: {
+                labels: {{ familiar_type_labels|safe }},
+                datasets: [{ data: {{ familiar_type_values|safe }}, backgroundColor: emerald }]
+            },
+            options: { responsive: false, scales: { x: { ticks: { font: { size: 10 } } }, y: { beginAtZero: true } } }
+        });
+    }
+    if (document.getElementById('defeatedChart')) {
+        new Chart(document.getElementById('defeatedChart'), {
+            type: 'pie',
+            data: {
+                labels: {{ defeated_labels|safe }},
+                datasets: [{ data: {{ defeated_values|safe }}, backgroundColor: [emerald, '#ef4444'] }]
+            },
+            options: { responsive: false }
+        });
+    }
+    if (document.getElementById('entityChart')) {
+        new Chart(document.getElementById('entityChart'), {
+            type: 'bar',
+            data: {
+                labels: {{ entity_labels|safe }},
+                datasets: [{ data: {{ entity_values|safe }}, backgroundColor: [pink, purple, emerald] }]
+            },
+            options: { responsive: false, scales: { y: { beginAtZero: true } } }
+        });
+    }
+</script>
+{% endblock content %}

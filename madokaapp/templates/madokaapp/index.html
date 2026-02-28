@@ -1,0 +1,42 @@
+{% extends 'madokaapp/layout.html' %}
+
+{% block content %}
+<div class="bg-white border-2 border-black py-10 px-8 text-center mb-8">
+    <h1 class="font-black uppercase tracking-tighter leading-none text-4xl sm:text-5xl md:text-8xl lg:text-9xl">
+        <span class="text-pink-500">⋆</span>
+        <span class="text-purple-600">♡</span>
+        PUELLA
+    </h1>
+    <h1 class="font-black uppercase tracking-tighter leading-none text-4xl sm:text-5xl md:text-8xl lg:text-9xl">
+        MAGI
+        <span class="text-pink-500">⋆</span>
+        <span class="text-emerald-500">｡</span>
+        <span class="text-purple-600">୨</span>
+        <span class="text-pink-500">୧</span>
+        <span class="text-emerald-500">˚</span>
+    </h1>
+    <h1 class="font-black uppercase tracking-tighter leading-none text-4xl sm:text-5xl md:text-8xl lg:text-9xl">DATABASE</h1>
+    <div class="mt-6 text-xs text-gray-400 uppercase tracking-widest font-light">
+        Mitakihara City — Japan<br>
+        35° 41' N 139° 41' E
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <a href="{% url 'magicalgirl_list' %}" class="block bg-white border-2 border-black p-6 transition hover:text-pink-500">
+        <div class="text-xs text-gray-400 uppercase font-medium">01</div>
+        <div class="text-2xl font-bold uppercase mt-2">Magical Girls</div>
+        <div class="text-sm mt-1 font-light">Soul gems & contracts</div>
+    </a>
+    <a href="{% url 'witch_list' %}" class="block bg-white border-2 border-black p-6 transition hover:text-purple-600">
+        <div class="text-xs text-gray-400 uppercase font-medium">02</div>
+        <div class="text-2xl font-bold uppercase mt-2">Witches</div>
+        <div class="text-sm mt-1 font-light">Labyrinths & barriers</div>
+    </a>
+    <a href="{% url 'familiar_list' %}" class="block bg-white border-2 border-black p-6 transition hover:text-emerald-500">
+        <div class="text-xs text-gray-400 uppercase font-medium">03</div>
+        <div class="text-2xl font-bold uppercase mt-2">Familiars</div>
+        <div class="text-sm mt-1 font-light">Minions & spawns</div>
+    </a>
+</div>
+{% endblock content %}
